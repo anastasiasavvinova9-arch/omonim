@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="sah">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Омуоньум — 5 кылаас (Якутский язык)</title>
+  <style>
+    :root {
+      --bg-page: #fdfaf3;
+      --bg-card: #ffffff;
+      --bg-accent-soft: #fff3d6;
+      --primary: #d9381e;
+      --primary-dark: #a62410;
+      --secondary: #0077b6;
+      --tertiary: #2a9d8f;
+      --gold: #e9a825;
+      --text-main: #1f2421;
+      --text-muted: #525b56;
+      --border: #e2dacb;
+      --success: #2b9348;
+      --success-bg: #e6f5ea;
+      --error: #d00000;
+      --error-bg: #fde8e8;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(31, 36, 33, 0.08);
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: 
+        radial-gradient(circle at 20px 20px, rgba(217, 56, 30, 0.04) 2px, transparent 0),
+        radial-gradient(circle at 60px 60px, rgba(0, 119, 182, 0.04) 2px, transparent 0);
+      background-size: 80px 80px;
+    }
+
+    .sakha-border-top {
+      height: 8px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--primary) 0px,
+        var(--primary) 24px,
+        var(--gold) 24px,
+        var(--gold) 32px,
+        var(--secondary) 32px,
+        var(--secondary) 56px,
+        var(--tertiary) 56px,
+        var(--tertiary) 64px
+      );
+      flex-shrink: 0;
+    }
+
+    .deck {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 2.5vw, 28px);
+    }
+
+    .slide {
+      position: absolute;
+      inset: clamp(12px, 2.5vw, 28px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 3.5vw, 44px);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeSlide 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide.active {
+        animation: none;
+      }
+      .flip-card-inner {
+        transition: none !important;
+      }
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(14px, 2vw, 24px);
+      border-bottom: 2px solid var(--bg-accent-soft);
+      padding-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-accent-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      white-space: nowrap;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--primary);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+      margin-bottom: 8px;
+    }
+
+    p, li {
+      font-size: clamp(0.95rem, 1.4vw, 1.125rem);
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border-top: 4px solid var(--secondary);
+    }
+
+    .card.accent-gold { border-top-color: var(--gold); }
+
+    .highlight-box {
+      background: var(--bg-accent-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-weight: 500;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .bullet-list li::before {
+      content: "◆";
+      color: var(--primary);
+      font-size: 0.9em;
+      margin-top: 2px;
+    }
+
+    .prompt-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef6fb;
+      color: var(--secondary);
+      border: 1px dashed var(--secondary);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--bg-accent-soft);
+      border-color: var(--gold);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--secondary);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .chip-pool, .chip-target {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      margin-bottom: 10px;
+    }
+
+    .chip-target {
+      background: #fff;
+      border: 2px dashed var(--secondary);
+    }
+
+    .chip {
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--gold);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .chip-target .chip {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: var(--bg-page);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .seg-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .seg-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .reveal-card {
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--tertiary);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .reveal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .reveal-body {
+      display: none;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-weight: 400;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .reveal-card[aria-expanded="true"] .reveal-body {
+      display: block;
+    }
+
+    .reveal-card[aria-expanded="true"] {
+      background: #fff;
+      border-color: var(--tertiary);
+    }
+
+    .sort-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .sort-phrase {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .sort-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-feedback {
+      width: 100%;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .sort-item.solved {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .sort-item.solved .sort-feedback {
+      display: block;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .sort-item.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .sort-item.wrong .sort-feedback {
+      display: block;
+      color: var(--error);
+    }
+
+    .flip-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .flip-card {
+      background: transparent;
+      border: none;
+      padding: 0;
+      height: 156px;
+      perspective: 1000px;
+      text-align: center;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.35s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card[aria-pressed="true"] .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+
+    .flip-front {
+      background: var(--bg-page);
+      border-top: 4px solid var(--primary);
+    }
+
+    .flip-front .term-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .flip-front .term-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .flip-back {
+      background: var(--bg-accent-soft);
+      border-top: 4px solid var(--tertiary);
+      transform: rotateY(180deg);
+      overflow-y: auto;
+      justify-content: flex-start;
+      text-align: left;
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px clamp(12px, 3vw, 32px);
+      background: #fff;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      gap: 12px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-counter {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      min-width: 64px;
+      text-align: center;
+    }
+
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--gold), var(--tertiary));
+      width: 12.5%;
+      transition: width 0.25s ease;
+    }
+
+    .title-hero {
+      margin: auto 0;
+      text-align: center;
+      max-width: 780px;
+      align-self: center;
+    }
+
+    .title-ornament {
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .kbd-hint {
+      margin-top: 24px;
+      padding: 12px 18px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-family: monospace;
+      font-size: 0.85em;
+      color: var(--text-main);
+    }
+
+    .source-note {
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .controls-bar {
+        padding: 8px 10px;
+      }
+      button {
+        padding: 7px 11px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="sakha-border-top" aria-hidden="true"></div>
+
+<main class="deck" id="deck">
+
+  <section class="slide active" aria-label="Титульный слайд">
+    <div class="title-hero">
+      <div class="title-ornament" aria-hidden="true">❖ ◆ ❖</div>
+      <div class="meta-pills">
+        <span class="badge">Саха тыла • 5 кылаас</span>
+        <span class="badge">Интерактивнай уруок</span>
+      </div>
+      <h1>Омуоньум</h1>
+      <p class="subtitle">Биирдик этиллэр, ол эрээри тус-туһунан өйдөбүллээх тыллар уонна кинилэри тылдьыкка бэлиэтээһин</p>
+      
+      <div class="highlight-box" style="text-align: left;">
+        <strong>Материал төрүтэ:</strong> Саха тылын үөрэнэр кинигэтиттэн / быраабылатыттан хаартыскалар («Омуоньум» быраабылата уонна «Ас¹–Ас⁴» тылдьыт ыстатыйалара).
+      </div>
+
+      <div class="kbd-hint">
+        Салайыы: <kbd>←</kbd> <kbd>→</kbd> эбэтэр <kbd>Пробел</kbd> — слайдары уларытыы &nbsp;|&nbsp; <kbd>F</kbd> (эбэтэр <kbd>А</kbd>) — толору экран
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Омуоньум өйдөбүлэ">
+    <div class="slide-header">
+      <h2>1. Омуоньум диэн тугуй?</h2>
+      <span class="badge">Быраабыла</span>
+    </div>
+
+    <ul class="bullet-list">
+      <li><strong>Омуоньум</strong> — тус-туһунан өйдөбүллээх эрээри, биирдик этиллэр тыллар.</li>
+      <li>Хас да түбэһиэх тыл биирдик иһиллэриттэн үөскүүр.</li>
+      <li>Онон араас саҥа чааһа буолар тыллар эмиэ бу кэккэҕэ киирэллэр.</li>
+    </ul>
+
+    <div class="prompt-hint">🧩 Бэйэҕин тургутан көр: тыллартан быраабыланы хомуй (чиптары баттаа)</div>
+
+    <div aria-live="polite" style="font-size: 0.9rem; font-weight: 600; margin-bottom: 6px;">
+      Хомулунна: <span id="chip-count">0</span> / 5
+    </div>
+    <div class="chip-target" id="chip-target" aria-label="Хомуллар быраабыла миэстэтэ"></div>
+    <div class="chip-pool" id="chip-pool" aria-label="Тыллар чаастара"></div>
+    
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <button type="button" id="chip-reset">Хаттаан саҕалаа (Сброс)</button>
+      <span id="chip-status" style="font-weight: 700;"></span>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Тылдьыкка суруллуута">
+    <div class="slide-header">
+      <h2>2. Хос быһаарыы: тылдьыкка хайдах сурулларый?</h2>
+      <span class="badge">Тылдьыт быраабылата</span>
+    </div>
+
+    <p style="margin-bottom: 12px;">Тылдьыкка элбэх суолталаах тыл уонна омуоньум тус-туһунан бэлиэтэнэллэр. Тэҥнээн көр:</p>
+
+    <div class="prompt-hint">🔀 Кнопканы баттаан икки быраабыланы тэҥнээн көр</div>
+
+    <div class="segmented-control" role="tablist" aria-label="Тылдьыкка суруллуу көрүҥэ">
+      <button type="button" class="seg-btn" role="tab" id="tab-poly" aria-selected="true" aria-controls="panel-poly">
+        Элбэх суолталаах тыл
+      </button>
+      <button type="button" class="seg-btn" role="tab" id="tab-hom" aria-selected="false" aria-controls="panel-hom">
+        Омуоньум кэккэтэ
+      </button>
+    </div>
+
+    <div id="panel-poly" class="seg-panel" role="tabpanel" aria-labelledby="tab-poly">
+      <h3>Элбэх суолталаах тыл (многозначное слово)</h3>
+      <ul class="bullet-list" style="margin-top: 8px; margin-bottom: 0;">
+        <li>Тылдьыкка <strong>биирдэ эрэ киирэр</strong>.</li>
+        <li>Биир тыл иһигэр суолталара сыыппаранан (1, 2, 3...) нүөмэрдэнэн суруллаллар.</li>
+      </ul>
+    </div>
+
+    <div id="panel-hom" class="seg-panel" role="tabpanel" aria-labelledby="tab-hom" hidden>
+      <h3>Омуоньум кэккэтэ (омонимы)</h3>
+      <ul class="bullet-list" style="margin-top: 8px; margin-bottom: 0;">
+        <li>Хас биирдии тыла <strong>туруору кэккэнэн тус-туспа суруллар</strong>.</li>
+        <li>Онуоха тыл <strong>үөһэ уҥа өттүнэн сыыппаранан</strong> бэлиэтииллэр (холобур: <strong>Ас¹, Ас², Ас³, Ас⁴</strong>).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Аат тыл омуоньумнара">
+    <div class="slide-header">
+      <h2>3. Холобур: «Ас» — аат тыллар (Ас¹, Ас²)</h2>
+      <span class="badge">Тылдьыттан холобур</span>
+    </div>
+
+    <p style="margin-bottom: 12px;">Көрүҥ: биирдик этиллэр «Ас» диэн тыл бастакы икки омуоньума — <strong>аат тыллар (аат.)</strong>.</p>
+
+    <div class="prompt-hint">👆 Хас биирдии карточканы баттаа — суолтатын уонна холобурдарын көр</div>
+
+    <div class="grid-2">
+      <button type="button" class="reveal-card" aria-expanded="false">
+        <span class="reveal-header">
+          <span>Ас¹, <em>аат.</em> (Аһылык)</span>
+          <span aria-hidden="true">▼</span>
+        </span>
+        <span class="reveal-body">
+          <strong>1.</strong> Киһиэхэ аһылык буолар туох эмэ: <em>Остуолга ас хоточчу тардыллыбыт. Ас маҕаһыына.</em><br><br>
+          <strong>2.</strong> Киһи сиир үүнээйитин сиппит үөскэҕэ, туорааҕа: <em>Бурдук ас куппут. Оҕурсубут саҥардыы ас биэрэн эрэр.</em><br><br>
+          <strong>3.</strong> <em>Көсп.</em> Туһа, көдьүүс: <em>Мантан ас тахсыа суоҕа.</em><br><br>
+          <strong>4.</strong> <em>Алдьархайтан ас тахсар</em> (өс хоһ.).
+        </span>
+      </button>
+
+      <button type="button" class="reveal-card" aria-expanded="false">
+        <span class="reveal-header">
+          <span>Ас², <em>аат.</em> (Баттах)</span>
+          <span aria-hidden="true">▼</span>
+        </span>
+        <span class="reveal-body">
+          Киһи баттаҕа, баттах.<br><br>
+          <strong>Холобурдар:</strong><br>
+          • <em>Чанчыгын аһа.</em><br>
+          • <em>Кэтэҕин аһа.</em><br>
+          • <em>Уһун астаах кыыс.</em>
+        </span>
+      </button>
+    </div>
+
+    <div class="highlight-box">
+      Бэлиэтээ: <strong>Ас¹</strong> иһигэр 4 суолта баар — ол элбэх суолталаах тыл иһинээҕи суолталар. Оттон <strong>Ас¹</strong> уонна <strong>Ас²</strong> бэйэ-бэйэлэригэр — омуоньумнар!
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Туохтуур омуоньумнара">
+    <div class="slide-header">
+      <h2>4. Холобур: «Ас» — туохтуурдар (Ас³, Ас⁴)</h2>
+      <span class="badge">Араас саҥа чааһа</span>
+    </div>
+
+    <p style="margin-bottom: 12px;">Быраабылаҕа этиллибитин курдук, омуоньум кэккэтигэр <strong>араас саҥа чааһа</strong> киириэн сөп. <strong>Ас³</strong> уонна <strong>Ас⁴</strong> — туохтуурдар (<em>туохт.</em>).</p>
+
+    <div class="prompt-hint">👆 Карточканы баттаан туохтуур суолталарын арый</div>
+
+    <div class="grid-2">
+      <button type="button" class="reveal-card" aria-expanded="false" style="border-top-color: var(--primary);">
+        <span class="reveal-header">
+          <span>Ас³, <em>туохт.</em> (Арый / саҕалаа)</span>
+          <span aria-hidden="true">▼</span>
+        </span>
+        <span class="reveal-body">
+          <strong>1.</strong> Туох эмэ сабыытын, бүөтүн, хатааһынын, суутун арый: <em>Ааны ас. Хараххын ас.</em><br><br>
+          <strong>2.</strong> Кистэлэҥи аһаҕастык эт, кэпсээ, биллэр: <em>Кистэлэҥмин тоҕо астыҥ?</em><br><br>
+          <strong>3.</strong> Туох эмэ үлэтин саҕалаа: <em>Оскуоланы ас. Мунньаҕы ас. Уоту ас (сэриигэ).</em><br><br>
+          <strong>4.</strong> Туох эмэ саҥаны бул: <em>Хара Үрүйэ быйаҥын аспыт оҕонньор ити баар.</em>
+        </span>
+      </button>
+
+      <button type="button" class="reveal-card" aria-expanded="false" style="border-top-color: var(--primary);">
+        <span class="reveal-header">
+          <span>Ас⁴, <em>туохт.</em> (Үтүрүй / саай / кэй)</span>
+          <span aria-hidden="true">▼</span>
+        </span>
+        <span class="reveal-body">
+          <strong>1.</strong> Бэйэҕиттэн тэйитэ үтүрүй: <em>Оҥочону ууга ас. Түҥнэри ас. Бүөлүү ас.</em><br><br>
+          <strong>2.</strong> Кими, тугу эмэ тугунан эмэ (хол. уһуктааҕынан) саай, кэй; тугу эмэни туохха эмэ саайан туруор: <em>Батары ас. Курдары ас. Дьөлө ас. Былааҕы ас. Сиргэ ас.</em><br><br>
+          <strong>3.</strong> <em>(көсп.)</em> Туох эмэ ахсааныгар киллэр: <em>Уопсай испииһэккэ ас.</em><br><br>
+          <strong>4.</strong> Тик: <em>Маны сирийэ ас. Оһуор анньар.</em><br><br>
+          <strong>5.</strong> Дьөлүтэ кэйэн ыарый: <em>Ойоҕоһум анньар. Кулгааҕым анньар.</em>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Эрчиллии: Ас1–Ас4 араар">
+    <div class="slide-header">
+      <h2>5. Эрчиллии: хайа омуоньум суолтатай?</h2>
+      <span class="badge">Практика</span>
+    </div>
+
+    <div class="prompt-hint">🎯 Ситимҥэ сөп түбэһэр омуоньуму тал (Ас¹, Ас², Ас³ эбэтэр Ас⁴)</div>
+
+    <div id="sort-container">
+      <div class="sort-item" data-answer="Ас²" data-explain="Сөп! «Уһун астаах кыыс» — бу киһи баттаҕа (Ас², аат.).">
+        <span class="sort-phrase">1. «Уһун астаах кыыс»</span>
+        <div class="sort-actions">
+          <button type="button" data-choice="Ас¹">Ас¹</button>
+          <button type="button" data-choice="Ас²">Ас²</button>
+          <button type="button" data-choice="Ас³">Ас³</button>
+          <button type="button" data-choice="Ас⁴">Ас⁴</button>
+        </div>
+        <div class="sort-feedback"></div>
+      </div>
+
+      <div class="sort-item" data-answer="Ас³" data-explain="Сөп! «Мунньаҕы ас» — туох эмэ үлэтин саҕалаа (Ас³, туохт.).">
+        <span class="sort-phrase">2. «Мунньаҕы ас»</span>
+        <div class="sort-actions">
+          <button type="button" data-choice="Ас¹">Ас¹</button>
+          <button type="button" data-choice="Ас²">Ас²</button>
+          <button type="button" data-choice="Ас³">Ас³</button>
+          <button type="button" data-choice="Ас⁴">Ас⁴</button>
+        </div>
+        <div class="sort-feedback"></div>
+      </div>
+
+      <div class="sort-item" data-answer="Ас⁴" data-explain="Сөп! «Оҥочону ууга ас» — бэйэҕиттэн тэйитэ үтүрүй (Ас⁴, туохт.).">
+        <span class="sort-phrase">3. «Оҥочону ууга ас»</span>
+        <div class="sort-actions">
+          <button type="button" data-choice="Ас¹">Ас¹</button>
+          <button type="button" data-choice="Ас²">Ас²</button>
+          <button type="button" data-choice="Ас³">Ас³</button>
+          <button type="button" data-choice="Ас⁴">Ас⁴</button>
+        </div>
+        <div class="sort-feedback"></div>
+      </div>
+
+      <div class="sort-item" data-answer="Ас¹" data-explain="Сөп! «Бурдук ас куппут» — үүнээйи сиппит үөскэҕэ, туорааҕа (Ас¹, аат.).">
+        <span class="sort-phrase">4. «Бурдук ас куппут»</span>
+        <div class="sort-actions">
+          <button type="button" data-choice="Ас¹">Ас¹</button>
+          <button type="button" data-choice="Ас²">Ас²</button>
+          <button type="button" data-choice="Ас³">Ас³</button>
+          <button type="button" data-choice="Ас⁴">Ас⁴</button>
+        </div>
+        <div class="sort-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Бэйэҕин тургутан көр">
+    <div class="slide-header">
+      <h2>6. Бэйэҕин тургутан көр (Проверь себя)</h2>
+      <span class="badge">Флип-карточкалар</span>
+    </div>
+
+    <div class="flip-toolbar">
+      <span class="prompt-hint" style="margin-bottom: 0;">🔄 Карточканы баттаа (эбэтэр Enter / Пробел) — быһаарыытын көр</span>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span style="font-weight: 700;">Аһылынна: <span id="flip-counter">0</span> / 8</span>
+        <button type="button" id="flip-all-btn">Барытын эргит</button>
+        <button type="button" id="flip-reset-btn">Төннөр</button>
+      </div>
+    </div>
+
+    <div class="flip-grid" id="flip-grid">
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-card-inner">
+          <span class="flip-front">
+            <span class="term-tag">тиэрмин</span>
+            <span class="term-title">Омуоньум</span>
+          </span>
+          <span class="flip-back">
+            Тус-туһунан өйдөбүллээх эрээри, биирдик этиллэр тыллар. Хас да түбэһиэх тыл биирдик иһиллэриттэн үөскүүр.
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-card-inner">
+          <span class="flip-front">
+            <span class="term-tag">тиэрмин</span>
+            <span class="term-title">Элбэх суолталаах тыл</span>
+          </span>
+          <span class="flip-back">
+            Тылдьыкка биирдэ эрэ киирэр тыл (иһигэр хас да суолталаах буолар).
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-card-inner">
+          <span class="flip-front">
+            <span class="term-tag">тиэрмин</span>
+            <span class="term-title">Омуоньум кэккэтэ</span>
+          </span>
+          <span class="flip-back">
+            Тылдьыкка хас биирдии тыла туруору кэккэнэн тус-туспа суруллар, үөһэ уҥа өттүнэн сыыппаранан бэлиэтэнэр.
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-card-inner">
+          <span class="flip-front">
+            <span class="term-tag">тиэрмин</span>
+            <span class="term-title">Саҥа чааһа (омуоньумҥа)</span>
+          </span>
+          <span class="flip-back">
+            Араас саҥа чааһа буолар тыллар (холобур, аат тыл уонна туохтуур) эмиэ омуоньум кэккэтигэр киирэллэр.
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-card-inner">
+          <span class="flip-front">
+            <span class="term-tag">тиэрмин</span>
+            <span class="term-title">Ас¹, аат.</span>
+          </span>
+          <span class="flip-back">
+            Киһиэхэ аһылык буолар туох эмэ; үүнээйи сиппит үөскэҕэ, туорааҕа; (көсп.) туһа, көдьүүс.
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-card-inner">
+          <span class="flip-front">
+            <span class="term-tag">тиэрмин</span>
+            <span class="term-title">Ас², аат.</span>
+          </span>
+          <span class="flip-back">
+            Киһи баттаҕа, баттах (холобур: чанчыгын аһа, кэтэҕин аһа).
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-card-inner">
+          <span class="flip-front">
+            <span class="term-tag">тиэрмин</span>
+            <span class="term-title">Ас³, туохт.</span>
+          </span>
+          <span class="flip-back">
+            Сабыытын/хатааһынын арый; кистэлэҥи эт; үлэтин саҕалаа; туох эмэ саҥаны бул.
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="flip-card" aria-pressed="false">
+        <span class="flip-card-inner">
+          <span class="flip-front">
+            <span class="term-tag">тиэрмин</span>
+            <span class="term-title">Ас⁴, туохт.</span>
+          </span>
+          <span class="flip-back">
+            Бэйэҕиттэн тэйитэ үтүрүй; уһуктааҕынан саай, кэй; испииһэккэ киллэр; тик; дьөлүтэ кэйэн ыарый.
+          </span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Түмүк уонна бэрэбиэркэлиир испииһэк">
+    <div class="slide-header">
+      <h2>7. Түмүк: уруоктан тугу өйдөөтүбүт?</h2>
+      <span class="badge">Чек-лист</span>
+    </div>
+
+    <div class="card accent-gold" style="margin-bottom: 16px;">
+      <ul class="bullet-list" style="margin-bottom: 0;">
+        <li><strong>Омуоньум</strong> — биирдик этиллэр (иһиллэр), ол эрээри тус-туһунан өйдөбүллээх тыллар.</li>
+        <li>Омуоньум кэккэтигэр <strong>араас саҥа чааһа</strong> буолар тыллар эмиэ киирэллэр (холобур, <em>аат тыл</em> уонна <em>туохтуур</em>).</li>
+        <li>Тылдьыкка <strong>элбэх суолталаах тыл</strong> биирдэ киирэр, оттон <strong>омуоньум</strong> хас биирдии тыла туруору кэккэнэн тус-туспа суруллар.</li>
+        <li>Омуоньум тылларын тылдьыкка <strong>үөһэ уҥа өттүнэн сыыппаранан</strong> бэлиэтииллэр (Ас¹, Ас², Ас³, Ас⁴).</li>
+      </ul>
+    </div>
+
+    <div class="source-note">
+      <strong>Төрүт матырыйаал:</strong> «Омуоньум» быраабылата уонна «Ас¹–Ас⁴» тылдьыт ыстатыйалара (тирэх хаартыскалартан ылылынна).
+    </div>
+  </section>
+
+</main>
+
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="progress-fill"></div>
+</div>
+
+<footer class="controls-bar">
+  <div class="nav-group">
+    <button type="button" id="btn-prev" aria-label="Инники слайд">← Кэннинэн</button>
+    <span class="progress-counter" id="progress-text" aria-live="polite">1 / 8</span>
+    <button type="button" id="btn-next" class="btn-primary" aria-label="Аныгыскы слайд">Иннинэн →</button>
+  </div>
+  <button type="button" id="btn-fullscreen" aria-label="Толору экран">⛶ Толору экран (F)</button>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnFs = document.getElementById("btn-fullscreen");
+  const progressText = document.getElementById("progress-text");
+  const progressFill = document.getElementById("progress-fill");
+  const deck = document.getElementById("deck");
+
+  let currentIndex = 0;
+
+  function updateSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    currentIndex = index;
+
+    slides.forEach((s, i) => {
+      s.classList.toggle("active", i === currentIndex);
+      if (i === currentIndex) {
+        s.scrollTop = 0;
+      }
+    });
+
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = currentIndex === slides.length - 1;
+    progressText.textContent = (currentIndex + 1) + " / " + slides.length;
+    progressFill.style.width = (((currentIndex + 1) / slides.length) * 100) + "%";
+  }
+
+  btnPrev.addEventListener("click", function() {
+    updateSlide(currentIndex - 1);
+    this.blur();
+  });
+
+  btnNext.addEventListener("click", function() {
+    updateSlide(currentIndex + 1);
+    this.blur();
+  });
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    if (!isFs) {
+      const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+      if (req) {
+        const res = req.call(docEl);
+        if (res && typeof res.catch === "function") {
+          res.catch(function() {});
+        }
+      }
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if (exit) {
+        const res = exit.call(document);
+        if (res && typeof res.catch === "function") {
+          res.catch(function() {});
+        }
+      }
+    }
+  }
+
+  btnFs.addEventListener("click", function() {
+    toggleFullscreen();
+    this.blur();
+  });
+
+  document.addEventListener("keydown", function(e) {
+    const activeEl = document.activeElement;
+    const isInteractiveFocus = activeEl && (
+      activeEl.tagName === "BUTTON" ||
+      activeEl.tagName === "INPUT" ||
+      activeEl.tagName === "SELECT" ||
+      activeEl.tagName === "TEXTAREA" ||
+      activeEl.getAttribute("role") === "tab"
+    );
+
+    if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
+      if (!activeEl || (activeEl.tagName !== "INPUT" && activeEl.tagName !== "TEXTAREA")) {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
+    }
+
+    if (isInteractiveFocus) {
+      return;
+    }
+
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+      e.preventDefault();
+      updateSlide(currentIndex + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      updateSlide(currentIndex - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      updateSlide(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      updateSlide(slides.length - 1);
+    }
+  });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  deck.addEventListener("touchstart", function(e) {
+    if (e.changedTouches.length > 0) {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }
+  }, { passive: true });
+
+  deck.addEventListener("touchend", function(e) {
+    if (e.changedTouches.length > 0) {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) {
+          updateSlide(currentIndex + 1);
+        } else {
+          updateSlide(currentIndex - 1);
+        }
+      }
+    }
+  }, { passive: true });
+
+  const correctOrder = [
+    "Тус-туһунан өйдөбүллээх",
+    "эрээри,",
+    "биирдик этиллэр",
+    "тыллары",
+    "омуоньум дэнэр."
+  ];
+  const shuffledOrder = [
+    "биирдик этиллэр",
+    "омуоньум дэнэр.",
+    "Тус-туһунан өйдөбүллээх",
+    "тыллары",
+    "эрээри,"
+  ];
+
+  const chipPool = document.getElementById("chip-pool");
+  const chipTarget = document.getElementById("chip-target");
+  const chipCount = document.getElementById("chip-count");
+  const chipStatus = document.getElementById("chip-status");
+  const chipReset = document.getElementById("chip-reset");
+
+  function renderChips() {
+    chipPool.innerHTML = "";
+    chipTarget.innerHTML = "";
+    chipCount.textContent = "0";
+    chipStatus.textContent = "";
+
+    shuffledOrder.forEach(function(text) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = text;
+      btn.addEventListener("click", function() {
+        if (btn.parentElement === chipPool) {
+          chipTarget.appendChild(btn);
+        } else {
+          chipPool.appendChild(btn);
+        }
+        btn.blur();
+        checkChips();
+      });
+      chipPool.appendChild(btn);
+    });
+  }
+
+  function checkChips() {
+    const selected = Array.from(chipTarget.children).map(function(el) {
+      return el.textContent;
+    });
+    chipCount.textContent = String(selected.length);
+
+    if (selected.length === correctOrder.length) {
+      const isOk = selected.every(function(val, idx) {
+        return val === correctOrder[idx];
+      });
+      if (isOk) {
+        chipStatus.style.color = "var(--success)";
+        chipStatus.textContent = "✅ Саамай сөп! Быраабыла таба хомулунна.";
+      } else {
+        chipStatus.style.color = "var(--error)";
+        chipStatus.textContent = "❌ Бэрээдэгэ сыыһа. Чиптары баттаан көннөр эбэтэр «Хаттаан саҕалаа» баттаа.";
+      }
+    } else {
+      chipStatus.textContent = "";
+    }
+  }
+
+  chipReset.addEventListener("click", function() {
+    renderChips();
+    this.blur();
+  });
+
+  renderChips();
+
+  const tabs = Array.from(document.querySelectorAll(".seg-btn"));
+  tabs.forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      tabs.forEach(function(t) {
+        t.setAttribute("aria-selected", "false");
+        const panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = true;
+      });
+      tab.setAttribute("aria-selected", "true");
+      const activePanel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (activePanel) activePanel.hidden = false;
+      tab.blur();
+    });
+  });
+
+  const revealCards = Array.from(document.querySelectorAll(".reveal-card"));
+  revealCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+      const expanded = card.getAttribute("aria-expanded") === "true";
+      card.setAttribute("aria-expanded", String(!expanded));
+      card.blur();
+    });
+  });
+
+  const sortItems = Array.from(document.querySelectorAll(".sort-item"));
+  sortItems.forEach(function(item) {
+    const answer = item.getAttribute("data-answer");
+    const explain = item.getAttribute("data-explain");
+    const feedback = item.querySelector(".sort-feedback");
+    const buttons = Array.from(item.querySelectorAll("button"));
+
+    buttons.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        const choice = btn.getAttribute("data-choice");
+        if (choice === answer) {
+          item.classList.remove("wrong");
+          item.classList.add("solved");
+          feedback.textContent = explain;
+          buttons.forEach(function(b) { b.disabled = true; });
+        } else {
+          item.classList.add("wrong");
+          feedback.textContent = "Сыыһа буолла (" + choice + "). 4-с уонна 5-с слайдары көрөн хаттаан боруобалаа!";
+        }
+        btn.blur();
+      });
+    });
+  });
+
+  const flipCards = Array.from(document.querySelectorAll(".flip-card"));
+  const flipCounter = document.getElementById("flip-counter");
+  const flipAllBtn = document.getElementById("flip-all-btn");
+  const flipResetBtn = document.getElementById("flip-reset-btn");
+
+  function updateFlipCounter() {
+    const opened = flipCards.filter(function(c) {
+      return c.getAttribute("aria-pressed") === "true";
+    }).length;
+    flipCounter.textContent = String(opened);
+  }
+
+  flipCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+      const pressed = card.getAttribute("aria-pressed") === "true";
+      card.setAttribute("aria-pressed", String(!pressed));
+      updateFlipCounter();
+      card.blur();
+    });
+  });
+
+  flipAllBtn.addEventListener("click", function() {
+    flipCards.forEach(function(c) { c.setAttribute("aria-pressed", "true"); });
+    updateFlipCounter();
+    this.blur();
+  });
+
+  flipResetBtn.addEventListener("click", function() {
+    flipCards.forEach(function(c) { c.setAttribute("aria-pressed", "false"); });
+    updateFlipCounter();
+    this.blur();
+  });
+
+  updateSlide(0);
+})();
+</script>
+
+</body>
+</html>
